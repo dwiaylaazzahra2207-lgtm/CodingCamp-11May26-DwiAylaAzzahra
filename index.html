@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Header -->
+      <header class="app-header">
+        <h1> Expense &amp; Budget Visualizer</h1>
+        <p class="subtitle">Track your spending, stay on budget</p>
+      </header>
+
+      <!-- Balance Card -->
+      <section class="balance-card" aria-label="Total Balance">
+        <span class="balance-label">Total Balance</span>
+        <span class="balance-amount" id="totalBalance">Rp 0</span>
+      </section>
+
+      <!-- Main Grid -->
+      <main class="main-grid">
+        <!-- Left Column: Form + Transaction List -->
+        <div class="left-col">
+          <!-- Input Form -->
+          <section class="card" aria-labelledby="formTitle">
+            <h2 id="formTitle">Add Transaction</h2>
+            <form id="transactionForm" novalidate>
+              <div class="form-group">
+                <label for="itemName">Item Name</label>
+                <input
+                  type="text"
+                  id="itemName"
+                  placeholder="e.g. Lunch, Bus ticket…"
+                  autocomplete="off"
+                />
+                <span class="field-error" id="itemNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Amount (Rp)</label>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="0"
+                  min="1"
+                />
+                <span class="field-error" id="amountError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option value=""> Select category </option>
+                  <option value="Food">Food</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Fun">Fun</option>
+                </select>
+                <span class="field-error" id="categoryError"></span>
+              </div>
+
+              <button type="submit" class="btn-add">Add Transaction</button>
+            </form>
+          </section>
+
+          <!-- Transaction List -->
+          <section class="card" aria-labelledby="listTitle">
+            <h2 id="listTitle">Transactions</h2>
+            <div class="transaction-list-wrapper">
+              <ul class="transaction-list" id="transactionList" aria-live="polite">
+                <!-- items injected by JS -->
+              </ul>
+              <p class="empty-state" id="emptyState">No transactions yet. Add one above!</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Chart -->
+        <div class="right-col">
+          <section class="card chart-card" aria-labelledby="chartTitle">
+            <h2 id="chartTitle">Spending by Category</h2>
+            <div class="chart-wrapper">
+              <canvas id="spendingChart" aria-label="Pie chart of spending by category" role="img"></canvas>
+            </div>
+            <p class="chart-empty" id="chartEmpty">Add transactions to see the chart.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
